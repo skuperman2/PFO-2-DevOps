@@ -1,0 +1,30 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: pract2-db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpw
+      MYSQL_DATABASE: pract2
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass
+    volumes:
+      - dbdata:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  web:
+    build: ./web
+    image: skuperman2/pract2-web:1.0
+    container_name: pract2-web
+    depends_on:
+      - db
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_USER: appuser
+      DB_PASS: apppass
+      DB_NAME: pract2
+
+volumes:
+  dbdata:
